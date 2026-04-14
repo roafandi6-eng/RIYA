@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JPM KING</title>
+
+<style>
+html, body{
+    margin:0;
+    height:100%;
+    overflow:hidden;
+    font-family:Arial;
+    color:white;
+    text-align:center;
+    background:url('background.jpg') no-repeat center center;
+    background-size:cover;
+}
+
+/* overlay gelap */
+body::before{
+    content:"";
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.6);
+    z-index:-1;
+}
+
+/* teks glow */
+.glow{
+    font-size:26px;
+    text-shadow:0 0 10px cyan,0 0 20px cyan;
+}
+
+/* tombol */
+button{
+    margin-top:20px;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    background:linear-gradient(45deg,blue,cyan);
+    color:white;
+    box-shadow:0 0 20px cyan;
+    animation:shake 1s infinite;
+}
+@keyframes shake{
+    0%,100%{transform:translateX(0);}
+    50%{transform:translateX(3px);}
+}
+
+/* list */
+#list{
+    display:none;
+    margin-top:20px;
+    animation:fade 1s;
+}
+@keyframes fade{
+    from{opacity:0; transform:translateY(50px);}
+    to{opacity:1;}
+}
+
+/* hujan */
+.rain{
+    position:fixed;
+    width:2px;
+    height:15px;
+    background:white;
+    opacity:0.5;
+    animation:rain 1s linear infinite;
+}
+@keyframes rain{
+    to{transform:translateY(100vh);}
+}
+</style>
+</head>
+
+<body>
+
+<h1 class="glow">🔥 JPM KING SUHAI 🔥</h1>
+
+<p id="typing"></p>
+
+<p>Order JPM klik di bawah ini 👇</p>
+
+<button onclick="showList()">🔥 ORDER JPM 🔥</button>
+
+<div id="list">
+<h2>DAFTAR HARGA</h2>
+
+<p>
+▫️ 5K = 50 Member<br>
+▫️ 6K = 60 Member<br>
+▫️ 7K = 70 Member<br>
+▫️ 8K = 80 Member<br>
+▫️ 9K = 90 Member<br>
+▫️ 10K = 100 Member<br>
+▫️ 15K = 150 Member<br>
+▫️ 20K = 200 Member<br>
+▫️ 25K = 250 Member<br>
+▫️ 30K = 300 Member<br>
+▫️ 35K = 350 Member<br>
+▫️ 40K = 400 Member<br>
+▫️ 45K = 450 Member<br>
+▫️ 50K = 513 Member ⭐<br>
+▫️ 100K = FULL MEMBER 💯
+</p>
+
+<h3>PAYMENT</h3>
+<p>
+DANA: 087864484313 (RIZKI)<br>
+GOPAY: 087864484313 (RIZKI)<br>
+QR MINTA ADMIN 💸
+</p>
+
+<a href="https://wa.me/639752925414?text=Mau+Order+JPM+Bang">
+<button>📲 ORDER VIA WHATSAPP</button>
+</a>
+
+</div>
+
+<audio id="klik" src="https://www.soundjay.com/buttons/sounds/button-16.mp3"></audio>
+
+<script>
+// salam waktu + typing
+let jam = new Date().getHours();
+let text = "HALO KAK ";
+if(jam >=4 && jam<10) text+="SELAMAT PAGI";
+else if(jam<15) text+="SELAMAT SIANG";
+else if(jam<18) text+="SELAMAT SORE";
+else text+="SELAMAT MALAM";
+
+let i=0;
+function ketik(){
+    if(i<text.length){
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(ketik,40);
+    }
+}
+ketik();
+
+// tampil list
+function showList(){
+    document.getElementById("list").style.display="block";
+    document.getElementById("klik").play();
+}
+
+// hujan effect
+for(let i=0;i<40;i++){
+    let r=document.createElement("div");
+    r.className="rain";
+    r.style.left=Math.random()*100+"%";
+    r.style.animationDuration=(Math.random()*1+0.5)+"s";
+    document.body.appendChild(r);
+}
+</script>
+
+</body>
+  </html>
